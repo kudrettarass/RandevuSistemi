@@ -1,0 +1,126 @@
+﻿/* Tıklayınca kopyalanan randevu kodu */
+button.kod-kutusu {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s, border-color 0.15s;
+}
+
+    button.kod-kutusu:hover {
+        background: #e3f6f3;
+        transform: translateY(-1px);
+    }
+
+    button.kod-kutusu:focus-visible {
+        outline: 3px solid var(--vurgu);
+        outline-offset: 3px;
+    }
+
+    button.kod-kutusu i {
+        font-size: 1.3rem;
+        letter-spacing: 0;
+    }
+
+    button.kod-kutusu.kopyalandi {
+        background: #d1fae5;
+        border-color: #10b981;
+        color: #065f46;
+    }
+
+.qr-kutu {
+    width: 180px;
+    padding: 0.75rem;
+    background: #fff;
+    border: 1px solid var(--sinir);
+    border-radius: 16px;
+}
+
+    .qr-kutu svg {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+.ozet-dar {
+    max-width: 24rem;
+}
+
+.marka-vurgu {
+    color: var(--ana);
+}
+
+/* Özel onay penceresi */
+.onay-icerik {
+    border: 0;
+    border-radius: 20px;
+    box-shadow: 0 25px 60px rgba(15, 23, 42, 0.25);
+}
+
+.onay-ikon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+    color: #b45309;
+    background: #fef3c7;
+}
+
+.btn-tehlike {
+    background: #dc2626;
+    color: #fff;
+    border: 0;
+    border-radius: 12px;
+    padding: 0.7rem 1.4rem;
+    font-weight: 600;
+}
+
+    .btn-tehlike:hover {
+        background: #b91c1c;
+        color: #fff;
+    }
+
+/* Alt bilgi bağlantıları */
+.alt-liste li {
+    margin-bottom: 0.35rem;
+}
+
+.alt-bilgi a {
+    color: var(--soluk);
+    text-decoration: none;
+}
+
+    .alt-bilgi a:hover {
+        color: var(--ana);
+        text-decoration: underline;
+    }
+
+/* Bot tuzağı alanı (gerçek kullanıcı görmez) */
+.bal-kupu {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+/* Gizlilik ve Hakkında sayfaları */
+.metin-sayfasi {
+    max-width: 46rem;
+    margin: 0 auto;
+}
+
+    .metin-sayfasi h2 {
+        font-size: 1.15rem;
+        font-weight: 700;
+        margin-top: 2rem;
+    }
+
+    .metin-sayfasi p,
+    .metin-sayfasi li {
+        color: #334155;
+        line-height: 1.7;
+    }

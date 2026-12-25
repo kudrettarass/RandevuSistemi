@@ -1,0 +1,160 @@
+﻿@page
+@model RandevuSistemi.Pages.Yonetim.ListeModel
+@{
+    ViewData["Title"] = "Yönetim Paneli";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h1 class="fw-bold mb-1">Yönetim Paneli</h1>
+        <p class="text-muted mb-0">Randevuları görüntüleyin, onaylayın ve yönetin.</p>
+    </div>
+    <a class="btn btn-ana" asp-page="/RandevuAl"><i class="bi bi-plus-lg"></i> Yeni randevu</a>
+</div>
+
+@if (TempData["Mesaj"] is string mesaj)
+{
+    <div class="alert alert-success">@mesaj</div>
+}
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="kart istatistik">
+            <div class="istatistik-ikon"><i class="bi bi-calendar-day"></i></div>
+            <div>
+                <div class="istatistik-sayi">@Model.BugunSayisi</div>
+                <div class="istatistik-etiket">Bugün</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="kart istatistik">
+            <div class="istatistik-ikon"><i class="bi bi-calendar-week"></i></div>
+            <div>
+                <div class="istatistik-sayi">@Model.HaftaSayisi</div>
+                <div class="istatistik-etiket">Önümüzdeki 7 gün</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="kart istatistik">
+            <div class="istatistik-ikon"><i class="bi bi-hourglass-split"></i></div>
+            <div>
+                <div class="istatistik-sayi">@Model.BekleyenSayisi</div>
+                <div class="istatistik-etiket">Onay bekleyen</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="kart istatistik">
+            <div class="istatistik-ikon"><i class="bi bi-journal-text"></i></div>
+            <div>
+                <div class="istatistik-sayi">@Model.ToplamSayisi</div>
+                <div class="istatistik-etiket">Toplam randevu</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form method="get" class="kart p-3 mb-4">
+    <div class="row g-2">
+        <div class="col-md-6">
+            <input name="Ara" value="@Model.Ara" class="form-control" placeholder="Ad, telefon veya randevu kodu ara..." />
+        </div>
+        <div class="col-md-3">
+            <select name="Durum" class="form-select">
+                <option value="">Tüm durumlar</option>
+                @foreach (var d in Enum.GetValues<RandevuDurumu>())
+                {
+                    <option value="@d" selected="@(Model.Durum == d.ToString())">@d.Metin()</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-ana flex-fill">Filtrele</button>
+            <a asp-page="Liste" class="btn btn-hayalet">Temizle</a>
+        </div>
+    </div>
+</form>
+
+<div class="kart tablo-kart">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Müşteri</th>
+                    <th>Hizmet / Uzman</th>
+                    <th>Tarih</th>
+                    <th>Durum</th>
+                    <th class="text-end">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Randevular.Any())
+                {
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-5">Kayıt bulunamadı.</td>
+                    </tr>
+                }
+
+                @foreach (var r in Model.Randevular)
+                {
+                    <tr>
+                        <td>
+                            <div class="fw-semibold">@r.AdSoyad</div>
+                            <div class="small text-muted">@r.Telefon &middot; <span class="kod">@r.Kod</span></div>
+                            @if (!string.IsNullOrWhiteSpace(r.Not))
+                            {
+                                <div class="small text-muted fst-italic">@r.Not</div>
+                            }
+                        </td>
+                        <td>
+                            <div>@r.Hizmet?.Ad</div>
+                            <div class="small text-muted">@r.Uzman?.AdSoyad</div>
+                        </td>
+                        <td>
+                            <div>@r.Baslangic.ToString("dd.MM.yyyy")</div>
+                            <div class="small text-muted">@r.Baslangic.ToString("HH:mm") - @r.Bitis.ToString("HH:mm")</div>
+                        </td>
+                        <td><span class="durum @r.Durum.Sinif()">@r.Durum.Metin()</span></td>
+                        <td class="text-end text-nowrap">
+                            @if (r.Durum == RandevuDurumu.Beklemede)
+                            {
+                                <form method="post" asp-page-handler="Durum" asp-route-id="@r.Id" class="d-inline">
+                                    <input type="hidden" name="durum" value="Onaylandi" />
+                                    <button type="submit" class="btn btn-sm btn-success">Onayla</button>
+                                </form>
+                            }
+
+                            @if (r.Durum == RandevuDurumu.Onaylandi)
+                            {
+                                <form method="post" asp-page-handler="Durum" asp-route-id="@r.Id" class="d-inline">
+                                    <input type="hidden" name="durum" value="Tamamlandi" />
+                                    <button type="submit" class="btn btn-sm btn-outline-primary">Tamamlandı</button>
+                                </form>
+                            }
+
+                            @if (r.Durum == RandevuDurumu.Beklemede || r.Durum == RandevuDurumu.Onaylandi)
+                            {
+                                <form method="post" asp-page-handler="Durum" asp-route-id="@r.Id" class="d-inline"
+                                      data-onay="Bu randevu iptal edilecek ve saat yeniden müsait olacak."
+                                      data-onay-baslik="Randevuyu iptal et"
+                                      data-onay-dugme="Evet, iptal et">
+                                    <input type="hidden" name="durum" value="Iptal" />
+                                    <button type="submit" class="btn btn-sm btn-outline-warning">İptal</button>
+                                </form>
+                            }
+
+                            <form method="post" asp-page-handler="Sil" asp-route-id="@r.Id" class="d-inline"
+                                  data-onay="Bu randevu kalıcı olarak silinecek. Bu işlem geri alınamaz."
+                                  data-onay-baslik="Randevuyu sil"
+                                  data-onay-dugme="Evet, sil">
+                                <button type="submit" class="btn btn-sm btn-outline-danger" aria-label="Sil"><i class="bi bi-trash"></i></button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,144 @@
+﻿@page
+@model RandevuAlModel
+@{
+    ViewData["Title"] = "Randevu Al";
+    var bugun = DateTime.Today.ToString("yyyy-MM-dd");
+    var enGec = DateTime.Today.AddDays(60).ToString("yyyy-MM-dd");
+}
+
+<div class="mb-4">
+    <h1 class="fw-bold mb-1">Randevu Al</h1>
+    <p class="text-muted mb-0">Dört kısa adımda size uygun saati seçin. Üyelik gerekmez.</p>
+</div>
+
+<div class="alert alert-info d-flex gap-2 align-items-start">
+    <i class="bi bi-info-circle-fill mt-1"></i>
+    <div class="small">Bu uygulama bir portfolyo demosudur. Lütfen <strong>gerçek kişisel bilgi girmeyin</strong>, uydurma bir ad ve telefon kullanın.</div>
+</div>
+
+<form method="post" id="randevuForm" data-onceki="@Model.Giris.Saat">
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+            <section class="kart p-4 mb-4">
+                <h2 class="adim-baslik"><span class="adim-no">1</span> Hizmet seçin</h2>
+                <div class="row g-3">
+                    @foreach (var h in Model.Hizmetler)
+                    {
+                        <div class="col-md-4">
+                            <label class="secim-karti">
+                                <input type="radio" name="Giris.HizmetId" value="@h.Id" @(Model.Giris.HizmetId == h.Id ? "checked" : "") />
+                                <div class="icerik">
+                                    <div>
+                                        <div class="fw-semibold baslik">@h.Ad</div>
+                                        <div class="small text-muted">@h.Aciklama</div>
+                                        <span class="rozet mt-2"><i class="bi bi-clock"></i> @h.SureDakika dk</span>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    }
+                </div>
+                <span asp-validation-for="Giris.HizmetId" class="text-danger small"></span>
+            </section>
+
+            <section class="kart p-4 mb-4">
+                <h2 class="adim-baslik"><span class="adim-no">2</span> Uzman seçin</h2>
+                <div class="row g-3">
+                    @foreach (var u in Model.Uzmanlar)
+                    {
+                        var bas = string.Concat(u.AdSoyad.Split(' ', StringSplitOptions.RemoveEmptyEntries).Where(p => !p.EndsWith('.')).Select(p => p[0]).Take(2));
+                        <div class="col-md-4">
+                            <label class="secim-karti">
+                                <input type="radio" name="Giris.UzmanId" value="@u.Id" @(Model.Giris.UzmanId == u.Id ? "checked" : "") />
+                                <div class="icerik">
+                                    <div class="avatar">@bas</div>
+                                    <div>
+                                        <div class="fw-semibold baslik">@u.AdSoyad</div>
+                                        <div class="small text-muted">@u.Unvan</div>
+                                        <span class="rozet mt-2">@u.Alan</span>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    }
+                </div>
+                <span asp-validation-for="Giris.UzmanId" class="text-danger small"></span>
+            </section>
+
+            <section class="kart p-4 mb-4">
+                <h2 class="adim-baslik"><span class="adim-no">3</span> Tarih ve saat seçin</h2>
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label for="tarih" class="form-label">Tarih</label>
+                        <input type="date" id="tarih" class="form-control" min="@bugun" max="@enGec" />
+                        <div class="form-text">Pazar günleri kapalıyız.</div>
+                    </div>
+                    <div class="col-md-8">
+                        <label class="form-label">Müsait saatler</label>
+                        <div id="slotlar" class="slot-izgara"></div>
+                    </div>
+                </div>
+                <span asp-validation-for="Giris.Saat" class="text-danger small"></span>
+            </section>
+
+            <section class="kart p-4">
+                <h2 class="adim-baslik"><span class="adim-no">4</span> Bilgileriniz</h2>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label asp-for="Giris.AdSoyad" class="form-label">Ad Soyad</label>
+                        <input asp-for="Giris.AdSoyad" class="form-control" autocomplete="name" />
+                        <span asp-validation-for="Giris.AdSoyad" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Giris.Telefon" class="form-label">Telefon</label>
+                        <input asp-for="Giris.Telefon" class="form-control" type="tel" autocomplete="tel" placeholder="05xx xxx xx xx" />
+                        <span asp-validation-for="Giris.Telefon" class="text-danger small"></span>
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="Giris.Not" class="form-label">Not (isteğe bağlı)</label>
+                        <textarea asp-for="Giris.Not" class="form-control" rows="3"></textarea>
+                        <span asp-validation-for="Giris.Not" class="text-danger small"></span>
+                    </div>
+                    <div class="col-12">
+                        <div class="form-check">
+                            <input asp-for="Giris.KvkkOnay" class="form-check-input" />
+                            <label asp-for="Giris.KvkkOnay" class="form-check-label">
+                                <a asp-page="/Gizlilik" target="_blank" rel="noopener">Aydınlatma metnini</a> okudum ve kişisel verilerimin yukarıda açıklanan amaçla işlenmesini anladım.
+                            </label>
+                        </div>
+                        <span asp-validation-for="Giris.KvkkOnay" class="text-danger small"></span>
+                    </div>
+                    <div class="bal-kupu" aria-hidden="true">
+                        <label asp-for="Giris.Web">Bu alanı boş bırakın</label>
+                        <input asp-for="Giris.Web" tabindex="-1" autocomplete="off" />
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="col-lg-4">
+            <aside class="kart p-4 ozet-kart">
+                <h2 class="h5 fw-bold mb-3">Randevu özeti</h2>
+                <dl class="ozet-liste mb-0">
+                    <dt>Hizmet</dt>
+                    <dd id="ozetHizmet">-</dd>
+                    <dt>Uzman</dt>
+                    <dd id="ozetUzman">-</dd>
+                    <dt>Zaman</dt>
+                    <dd id="ozetZaman">-</dd>
+                </dl>
+                <button type="submit" class="btn btn-ana w-100 mt-2">Randevuyu Onayla</button>
+                <p class="small text-muted mt-3 mb-0">
+                    <i class="bi bi-shield-check"></i> Randevu kodunuzla dilediğiniz zaman sorgulayabilir veya iptal edebilirsiniz.
+                </p>
+            </aside>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/randevu-al.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,28 @@
+﻿@page
+@{
+    ViewData["Title"] = "Proje Hakkında";
+}
+
+<div class="metin-sayfasi">
+    <h1 class="fw-bold">Proje hakkında</h1>
+
+    <p>Bilgisayar programcılığı mezunuyum. Okulda ASP.NET ile yönetici paneli yapmıştım ama zamanla unutmuştum. Bu projeyi hem hatırlamak hem de GitHub'ımda gösterebileceğim bir iş çıkarmak için yaptım.</p>
+
+    <p>Randevu sistemini seçtim çünkü basit görünüyor ama içinde gerçek problemler var: boş saatleri hesaplamak, aynı saate iki randevu verilmesini engellemek ve müşterinin hesap açmadan randevusunu takip edebilmesi.</p>
+
+    <h2>Nasıl çalışıyor</h2>
+    <p>Müşteri hizmet, uzman ve tarih seçince sistem o uzmanın mesai saatlerinden öğle arasını ve dolu saatleri çıkarıp boş saatleri gösteriyor. Randevu kaydedilirken seçilen saat sunucuda bir kez daha kontrol ediliyor. Müşteri randevu kodu ve telefon numarasıyla randevusunu sorgulayıp iptal edebiliyor. İşletme sahibi giriş yapıp randevuları listeleyebiliyor, onaylayabiliyor veya iptal edebiliyor.</p>
+
+    <h2>Kullandıklarım</h2>
+    <p>C# ve ASP.NET Core Razor Pages, Entity Framework Core ile SQLite, arayüzde Bootstrap.</p>
+
+    <h2>Güvenlik</h2>
+    <p>Yönetici şifresi kodun içinde değil, gizli yapılandırmada duruyor. Giriş ve sorgulama sayfalarında deneme sınırı var, formlar sahte istek korumalı. Aynı telefonla en fazla 3 aktif randevu alınabiliyor.</p>
+
+    <h2>Eksikler</h2>
+    <p>Uzman ve hizmetler panelden eklenemiyor, e-posta veya SMS bildirimi yok. SQLite'ın yerel kütüphanesinde bilinen bir güvenlik uyarısı var (GHSA-2m69-gcr7-jv3q). Uygulama kullanıcıdan SQL almadığı için bunu bastırdım, düzeltilmiş paket çıkınca güncelleyeceğim.</p>
+
+    <p class="mt-4">
+        <a class="btn btn-ana" href="https://github.com/kudrettarass/RandevuSistemi" target="_blank" rel="noopener noreferrer">Kaynak kodu GitHub'da</a>
+    </p>
+</div>

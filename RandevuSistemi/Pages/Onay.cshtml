@@ -1,0 +1,51 @@
+﻿@page
+@model OnayModel
+@{
+    ViewData["Title"] = "Randevunuz Alındı";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="kart p-4 p-md-5 text-center">
+            <div class="basari-ikon"><i class="bi bi-check-lg"></i></div>
+            <h1 class="fw-bold h2">Randevunuz alındı</h1>
+            <p class="text-muted">Randevu kodunuzu saklayın. Sorgulamak veya iptal etmek için telefon numaranızla birlikte gerekecek.</p>
+
+            <button type="button" class="kod-kutusu my-2" data-kod-kopyala="@Model.Randevu.Kod" aria-label="Randevu kodunu kopyala">
+                <span>@Model.Randevu.Kod</span>
+                <i class="bi bi-clipboard"></i>
+            </button>
+            <div class="small text-muted mb-3" id="kopyaDurum" role="status" aria-live="polite">Kopyalamak için koda tıklayın</div>
+
+            @if (!string.IsNullOrEmpty(Model.QrSvg))
+            {
+                <div class="qr-kutu mx-auto">@Html.Raw(Model.QrSvg)</div>
+                <p class="small text-muted mt-2">Telefonunuzla okutarak randevuyu takvime ekleyin.</p>
+            }
+
+            <dl class="ozet-liste text-start mx-auto mt-4 ozet-dar">
+                <dt>Ad Soyad</dt>
+                <dd>@Model.Randevu.AdSoyad</dd>
+                <dt>Hizmet</dt>
+                <dd>@Model.Randevu.Hizmet?.Ad</dd>
+                <dt>Uzman</dt>
+                <dd>@Model.Randevu.Uzman?.AdSoyad</dd>
+                <dt>Tarih ve saat</dt>
+                <dd>@Model.Randevu.Baslangic.ToString("dd.MM.yyyy HH:mm") - @Model.Randevu.Bitis.ToString("HH:mm")</dd>
+                <dt>Durum</dt>
+                <dd><span class="durum @Model.Randevu.Durum.Sinif()">@Model.Randevu.Durum.Metin()</span></dd>
+            </dl>
+
+            <div class="d-flex flex-wrap gap-2 justify-content-center mt-3">
+                <a class="btn btn-ana" asp-page-handler="Takvim" asp-route-kod="@Model.Randevu.Kod">
+                    <i class="bi bi-calendar-plus"></i> Takvime ekle
+                </a>
+                <a class="btn btn-hayalet" asp-page="/Index">Ana sayfa</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/kopyala.js" asp-append-version="true"></script>
+}

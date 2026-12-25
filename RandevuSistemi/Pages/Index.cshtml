@@ -1,0 +1,104 @@
+﻿@page
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<section class="kahraman mb-5">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-7 position-relative">
+            <h1 class="mb-3">Randevunu internetten al.</h1>
+            <p class="lead mb-4">Hizmeti ve uzmanı seç, boş saatlerden birini seç. Üyelik gerekmiyor.</p>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-ana btn-lg" asp-page="/RandevuAl">Randevu al</a>
+                <a class="btn btn-hayalet btn-lg" asp-page="/Sorgula">Randevumu sorgula</a>
+            </div>
+        </div>
+        <div class="col-lg-5 d-none d-lg-block position-relative">
+            <div class="mock-kart">
+                <div class="fw-bold mb-2">Örnek görünüm</div>
+                <div class="mock-satir">
+                    <span class="mock-saat">09:30</span>
+                    <div class="flex-grow-1">
+                        <div class="fw-semibold">İlk Muayene</div>
+                        <div class="small text-muted">Dr. Elif Aydın</div>
+                    </div>
+                </div>
+                <div class="mock-satir">
+                    <span class="mock-saat">11:00</span>
+                    <div class="flex-grow-1">
+                        <div class="fw-semibold">Kontrol Muayenesi</div>
+                        <div class="small text-muted">Dr. Mert Kaya</div>
+                    </div>
+                </div>
+                <div class="mock-satir">
+                    <span class="mock-saat">14:30</span>
+                    <div class="flex-grow-1">
+                        <div class="fw-semibold">Detaylı Danışmanlık</div>
+                        <div class="small text-muted">Dyt. Zeynep Arslan</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="mt-5 pt-2">
+    <div class="mb-4 text-center">
+        <h2 class="fw-bold mb-1">Öne çıkan özellikler</h2>
+        <p class="text-muted mb-0">Temel kayıt akışının ötesinde sistemde yer alan teknik ve pratik detaylar.</p>
+    </div>
+
+    <div class="row g-3 g-md-4">
+        <div class="col-md-6 col-lg-4">
+            <div class="kart p-4 h-100">
+                <div class="mb-2 fs-5"><i class="bi bi-calendar-check"></i></div>
+                <h3 class="h6 fw-bold">Üyeliksiz Randevu Akışı</h3>
+                <p class="text-muted small mb-0">Hizmet, uzman ve boş saat seçilerek hesap açmadan randevu oluşturulur.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="kart p-4 h-100">
+                <div class="mb-2 fs-5"><i class="bi bi-shield-check"></i></div>
+                <h3 class="h6 fw-bold">Çakışma Korumalı Saatler</h3>
+                <p class="text-muted small mb-0">Dolu aralıklar otomatik elenir; aynı uzmana çakışan kayıt açılmaz.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="kart p-4 h-100">
+                <div class="mb-2 fs-5"><i class="bi bi-qr-code"></i></div>
+                <h3 class="h6 fw-bold">Kod ve QR ile Erişim</h3>
+                <p class="text-muted small mb-0">Onay ekranında üretilen kod ve QR ile randevuya hızlı dönüş sağlanır.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="kart p-4 h-100">
+                <div class="mb-2 fs-5"><i class="bi bi-calendar-plus"></i></div>
+                <h3 class="h6 fw-bold">Takvime Aktarım Seçenekleri</h3>
+                <p class="text-muted small mb-0">Google Takvim ve .ics seçenekleriyle randevuyu takvime ekleyin.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="kart p-4 h-100">
+                <div class="mb-2 fs-5"><i class="bi bi-search"></i></div>
+                <h3 class="h6 fw-bold">Doğrulamalı Sorgulama ve İptal</h3>
+                <p class="text-muted small mb-0">Randevu kodu ve telefon bilgisiyle durum görüntülenir veya iptal edilir.</p>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="kart p-4 h-100">
+                <div class="mb-2 fs-5"><i class="bi bi-sliders"></i></div>
+                <h3 class="h6 fw-bold">Yönetim Paneli ve Hız Sınırı</h3>
+                <p class="text-muted small mb-0">Filtreleme, onay/iptal akışı ve hassas uçlarda RateLimiting koruması bulunur.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="alert alert-info mt-4 mb-0" role="alert">
+    Bu bir demo uygulama. Gerçek kişisel bilgi girme.
+</div>

@@ -1,0 +1,69 @@
+﻿@page
+@model SorgulaModel
+@{
+    ViewData["Title"] = "Randevumu Sorgula";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="mb-4 text-center">
+            <h1 class="fw-bold mb-1">Randevumu Sorgula</h1>
+            <p class="text-muted">Randevu kodunuz ve telefon numaranızla randevunuzu görüntüleyin veya iptal edin.</p>
+        </div>
+
+        <form method="post" class="kart p-4 mb-4">
+            <div class="mb-3">
+                <label asp-for="Kod" class="form-label">Randevu kodu</label>
+                <input asp-for="Kod" class="form-control text-uppercase" maxlength="8" autocomplete="off" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Telefon" class="form-label">Telefon</label>
+                <input asp-for="Telefon" class="form-control" type="tel" />
+            </div>
+            <button type="submit" class="btn btn-ana w-100">Sorgula</button>
+        </form>
+
+        @if (Model.Bilgi != null)
+        {
+            <div class="alert alert-success">@Model.Bilgi</div>
+        }
+
+        @if (Model.Hata != null)
+        {
+            <div class="alert alert-danger">@Model.Hata</div>
+        }
+
+        @if (Model.Bulunan != null)
+        {
+            var b = Model.Bulunan;
+            <div class="kart p-4">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <h2 class="h5 fw-bold mb-0">Randevu detayı</h2>
+                    <span class="durum @b.Durum.Sinif()">@b.Durum.Metin()</span>
+                </div>
+                <dl class="ozet-liste mb-3">
+                    <dt>Ad Soyad</dt>
+                    <dd>@b.AdSoyad</dd>
+                    <dt>Hizmet</dt>
+                    <dd>@b.Hizmet?.Ad</dd>
+                    <dt>Uzman</dt>
+                    <dd>@b.Uzman?.AdSoyad</dd>
+                    <dt>Tarih ve saat</dt>
+                    <dd>@b.Baslangic.ToString("dd.MM.yyyy HH:mm") - @b.Bitis.ToString("HH:mm")</dd>
+                </dl>
+
+                @if ((b.Durum == RandevuDurumu.Beklemede || b.Durum == RandevuDurumu.Onaylandi) && b.Baslangic > DateTime.Now)
+                {
+                    <form method="post" asp-page-handler="Iptal"
+                          data-onay="Bu randevu iptal edilecek. Bu işlem geri alınamaz."
+                          data-onay-baslik="Randevuyu iptal et"
+                          data-onay-dugme="Evet, iptal et">
+                        <input type="hidden" asp-for="Kod" id="kod-gizli" />
+                        <input type="hidden" asp-for="Telefon" id="telefon-gizli" />
+                        <button type="submit" class="btn btn-outline-danger w-100">Randevuyu iptal et</button>
+                    </form>
+                }
+            </div>
+        }
+    </div>
+</div>
